@@ -196,11 +196,11 @@ body {
 }
 
 .stock-card.up .price-value {
-  color: var(--up);
+  color: white;
 }
 
 .stock-card.down .price-value {
-  color: var(--down);
+  color: white;
 }
 
 .stock-card.off .price-value {

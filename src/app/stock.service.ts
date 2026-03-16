@@ -380,6 +380,11 @@ export class StockService {
           wk52Low: incoming.wk52Low ?? incoming.dayLow,
         };
       } else {
+        // For existing symbols, if we have no opening price stored yet for today,
+        // treat the first incoming price of the session as today's opening.
+        if (opening[symbol] == null) {
+          opening[symbol] = incoming.price;
+        }
         updatedStocks[symbol] = {
           ...existing,
           currentPrice: incoming.price,
